@@ -62,7 +62,7 @@ section.arrive>*{animation:arrive .7s .25s ease-out backwards}@keyframes arrive{
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .menu{display:none;background:none;border:0;color:inherit;width:2.75rem;height:2.75rem;margin:-.5rem -.6rem -.5rem 0;place-items:center;cursor:pointer}
 .menu:focus-visible{outline:3px solid var(--ink)}
-@media(max-width:46rem){.js .menu{display:grid}.js nav.wrap{align-items:center}.js nav a{display:none;flex-basis:100%;padding:.5rem 0}.js nav.open a{display:block}}
+
 .menu path{transform-origin:11px 11px;transition:transform .3s,opacity .2s}
 .open .l1{transform:rotate(45deg) translateY(5px)}.open .l2{opacity:0}.open .l3{transform:rotate(-45deg) translateY(-5px)}
 .screen{display:block;width:100%;height:auto;font-family:Montserrat,Figtree,system-ui,sans-serif}
@@ -70,10 +70,27 @@ section.arrive>*{animation:arrive .7s .25s ease-out backwards}@keyframes arrive{
 .shots img.label{aspect-ratio:auto;min-height:0;border-radius:.5rem}
 .stories{grid-template-columns:repeat(2,minmax(0,1fr));max-width:40rem}.stories img{border-radius:1rem}
 video.web{aspect-ratio:960/682}
+.links,.links>div{display:contents}
+.campaign{display:grid;grid-template-columns:minmax(0,1fr);gap:0 2rem}
+.campaign .stories{max-width:40rem;margin-top:.75rem}.campaign .shots{margin-top:.75rem}
+@media(min-width:60rem){.campaign{grid-template-columns:minmax(0,1.11fr) minmax(0,1fr)}.campaign>div{display:flex;flex-direction:column}.campaign .stories{max-width:none}.campaign>div>.shots{flex:1;align-content:space-between}}
+.phones{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:36rem){.phones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:60rem){.phones{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:46rem){
+section{padding-top:3.5rem}footer{margin-top:4rem}.hero{padding-top:3rem}
+.js .menu{display:grid}.js nav.wrap{align-items:center}
+.js .links{display:grid;grid-template-rows:0fr;position:absolute;top:100%;left:0;right:0;z-index:2;background:var(--bg);visibility:hidden;box-shadow:0 14px 24px -18px rgb(43 22 49/.35);transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1),visibility 0s .38s}
+.js .links>div{display:block;overflow:hidden;min-height:0}
+.js nav.open .links{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1),visibility 0s}
+.js nav .links a{display:block;width:fit-content;margin:0 1.25rem;padding:.7rem 0;opacity:0;translate:0 -8px;transition:opacity .2s,translate .3s,background-size .25s}
+.js nav.open .links a{opacity:1;translate:0 0;transition-delay:.08s}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="bar"><nav class="wrap"><span>Priyanshu Chatterjee</span><button class="menu" type="button" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M3 6h16"/><path class="l2" d="M3 11h16"/><path class="l3" d="M3 16h16"/></svg></button><a href="#health">Health+</a><a href="#website">Website</a><a href="#ghee">Print</a><a href="#agilitus">Agilitus</a><a href="#contact">Contact</a></nav></div>
+<div class="bar"><nav class="wrap"><span>Priyanshu Chatterjee</span><button class="menu" type="button" aria-label="Menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M3 6h16"/><path class="l2" d="M3 11h16"/><path class="l3" d="M3 16h16"/></svg></button><div class="links"><div><a href="#health">Health+</a><a href="#website">Website</a><a href="#ghee">Print</a><a href="#agilitus">Agilitus</a><a href="#contact">Contact</a></div></div></nav></div>
 <header class="wrap hero">
 <h1>I design health apps, packs and campaigns.</h1>
 <p>UI/UX designer working across mobile interfaces, web design, packaging and visual identity, looking to join an early-stage startup.</p>
@@ -84,7 +101,7 @@ video.web{aspect-ratio:960/682}
 <section id="health">
 <h2>Health+, a medicine ordering app</h2>
 <p class="lead">A mobile UI concept for medicine reordering. The information architecture covers a dashboard, cart, order history and category-based browsing, unified by a layered, depth-driven visual language.</p>
-<div class="shots phones"><img src="img/splash.webp" alt="Health+ splash screen" loading="lazy"><img src="img/dashboard.webp" alt="Health+ dashboard screen" loading="lazy"><img src="img/pills.webp" alt="Health+ pills and history screen" loading="lazy"><img src="img/categories.webp" alt="Health+ categories screen" loading="lazy"><img src="img/list.webp" alt="Health+ medicine list screen" loading="lazy"></div>
+<div class="shots phones"><img src="splash.webp" alt="Health+ splash screen" loading="lazy"><img src="dashboard.webp" alt="Health+ dashboard screen" loading="lazy"><img src="pills.webp" alt="Health+ pills and history screen" loading="lazy"><img src="categories.webp" alt="Health+ categories screen" loading="lazy"><img src="list.webp" alt="Health+ medicine list screen" loading="lazy"></div>
 <div class="cols">
 <div><h3>The task</h3><p>Shorten the user flow for repeat orders and support discovery through health-based categorisation.</p></div>
 <div><h3>Design choices</h3><p>Large touch targets for primary actions, a card-based layout for scannability, iconography for recognition over recall, and drop shadows to create elevation.</p></div>
@@ -94,13 +111,13 @@ video.web{aspect-ratio:960/682}
 <section id="website">
 <h2>Agilitus Meditech website design</h2>
 <p class="lead">A desktop web UI for a healthcare company, built on a consistent blush and sage colour palette, persistent top navigation and card-based product layouts. The motion prototype walks through the primary navigation flow with microinteractions and circular reveal transitions.</p>
-<div class="shots"><video class="web" autoplay muted loop playsinline controls poster="img/web-poster.jpg" src="img/web.mp4" aria-label="Animated click-through of the Agilitus Meditech website design"></video></div>
+<div class="shots"><video class="web" autoplay muted loop playsinline controls poster="web-poster.jpg" src="web.mp4" aria-label="Animated click-through of the Agilitus Meditech website design"></video></div>
 <p style="margin-top:1rem"><a href="https://www.agilitus.co.in" target="_blank" rel="noopener">Visit agilitus.co.in</a></p>
 </section>
 <section id="ghee">
 <h2>Dairy brand print assets</h2>
 <p class="lead">Wraparound label design for Madhubani Desi Ghee. A warm cream substrate colour and a low-opacity Madhubani line pattern build brand identity, while a panelled layout establishes a clear information hierarchy.</p>
-<div class="shots"><img class="label" src="img/ghee-cream.jpg" alt="Madhubani Desi Ghee wraparound label" loading="lazy"></div>
+<div class="shots"><img class="label" src="ghee-cream.jpg" alt="Madhubani Desi Ghee wraparound label" loading="lazy"></div>
 <div class="cols">
 <div><h3>Hierarchy</h3><p>A high-contrast display serif and product photography form the focal point, flanked by side panels for product benefits, batch data and the nutrition table.</p></div>
 <div><h3>Trust</h3><p>Purity, FSSAI and vegetarian marks are grouped under the wordmark using proximity, so compliance cues can be scanned together.</p></div>
@@ -109,15 +126,14 @@ video.web{aspect-ratio:960/682}
 <section id="agilitus">
 <h2>Agilitus pharmacy campaigns</h2>
 <p class="lead">Social stories in a 9:16 format and wide-format banners for a neighbourhood pharmacy. Consistent brand assets and a modular layout allow colourway variations without losing recognition.</p>
-<h3>Shubho Vijaya story, two colourways</h3>
-<div class="shots stories"><img src="img/story-gold.jpg" alt="Shubho Vijaya story in gold" loading="lazy"><img src="img/story-plum.jpg" alt="Shubho Vijaya story in plum" loading="lazy"></div>
-<h3>Pharmacy banners</h3>
-<div class="shots"><img src="img/banner1.jpg" alt="Red Agilitus banner with address" loading="lazy"><img src="img/banner2.jpg" alt="Light Agilitus banner" loading="lazy"><img src="img/banner3.jpg" alt="Red Agilitus banner" loading="lazy"></div>
+<div class="campaign"><div><h3>Shubho Vijaya story, two colourways</h3><div class="shots stories"><img src="story-gold.jpg" alt="Shubho Vijaya story in gold" loading="lazy"><img src="story-plum.jpg" alt="Shubho Vijaya story in plum" loading="lazy"></div></div><div><h3>Pharmacy banners</h3><div class="shots"><img src="banner1.jpg" alt="Red Agilitus banner with address" loading="lazy"><img src="banner2.jpg" alt="Light Agilitus banner" loading="lazy"><img src="banner3.jpg" alt="Red Agilitus banner" loading="lazy"></div></div></div>
 </section>
 </main>
 <footer id="contact"><div class="wrap">
 <h2>Let’s build something useful.</h2>
 <p style="margin-top:1rem"><a href="mailto:priyanshu.chatterjee.008@gmail.com">priyanshu.chatterjee.008@gmail.com</a></p>
+<p style="margin-top:.5rem"><a href="tel:+919051487982">+91 90514 87982</a></p>
+<p style="margin-top:.5rem"><a href="https://github.com/pc-wanna-code-eh" target="_blank" rel="noopener">github.com/pc-wanna-code-eh</a></p>
 </div></footer>
 <script>
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
@@ -129,6 +145,8 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorA
 const set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
 b.onclick=()=>set(!n.classList.contains('open'));
 n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+addEventListener('click',e=>{if(!n.contains(e.target))set(false)});
+matchMedia('(min-width:46.01rem)').addEventListener('change',()=>set(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
 </script>
 </body>
